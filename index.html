@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scholastic Trial</title>
+    <!-- Importing Google Fonts for the Dark Academia look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #161512;
+            --card-bg: #221f1a;
+            --text-color: #e6e0d4;
+            --text-muted: #a8a090;
+            --accent-gold: #c29d53;
+            --border-color: #3d3528;
+            --font-header: 'Cinzel', 'Georgia', serif;
+            --font-body: 'Lora', 'Garamond', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Subtle radial gradient to mimic a flickering candle or lantern light in a dark room */
+            background-image: radial-gradient(circle, rgba(194, 157, 83, 0.05) 0%, rgba(22, 21, 18, 1) 80%);
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(194, 157, 83, 0.02);
+            position: relative;
+        }
+
+        /* Gothic/Academic ornamental corner borders */
+        .container::before, .container::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border: 1px solid var(--accent-gold);
+        }
+        .container::before {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .container::after {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: var(--font-header);
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-color) 20%, var(--accent-gold) 50%, var(--border-color) 80%, transparent);
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .option-button {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            padding: 16px 20px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .option-button:hover {
+            background-color: rgba(194, 157, 83, 0.08);
+            border-color: var(--accent-gold);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(194, 157, 83, 0.05);
+        }
+
+        .option-button:active {
+            transform: translateY(1px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>The Scholastic Trial</h1>
+            <p class="subtitle">Your temperament dictates your placement.</p>
+            <div class="divider"></div>
+        </header>
+
+        <main id="quiz-box">
+            <div class="question-text">
+                An heirloom of great historic value, but containing an active, volatile curse, is brought to your attention. Your primary concern is:
+            </div>
+
+            <ul class="options-list">
+                <li>
+                    <button class="option-button">Determining the precise methodology of the curse so that it can be safely dismantled.</button>
+                </li>
+                <li>
+                    <button class="option-button">Ensuring it is immediately secured in a vault where it can cause no harm to the community.</button>
+                </li>
+                <li>
+                    <button class="option-button">Securing it before someone else does; a volatile curse is a highly effective, rare asset.</button>
+                </li>
+                <li>
+                    <button class="option-button">Directly confronting the danger yourself to neutralize the threat before anyone gets hurt.</button>
+                </li>
+            </ul>
+        </main>
+
+        <footer class="footer">
+            Page I of XX
+        </footer>
+    </div>
+
+<script>
+// 1. The Question Database with 3D Vector Weights
+const quizQuestions = [
+    {
+        id: 1,
+        scenario: "You are part of a research team where one member is completely failing to contribute, putting the entire project's success at risk. Your immediate reaction is to:",
+        options: [
+            { text: "Cover for them by doing their work yourself, prioritizing the overall team's output without making a scene.", weights: { lov: 1.0, ed: -0.5, rt: -1.0 } },
+            { text: "Confront them directly, stating clearly that they need to step up or you will immediately inform the supervisor.", weights: { lov: 0.5, ed: -0.5, rt: 1.0 } },
+            { text: "Restructure the project layout so their lack of contribution is objectively obvious in the final submission without you having to explicitly complain.", weights: { lov: -1.0, ed: 1.0, rt: -0.5 } },
+            { text: "Quietly adjust your own workload to ensure your specific sections are flawless, leaving their portion to fail on its own merits.", weights: { lov: -1.0, ed: -0.5, rt: -1.0 } }
+        ]
+    },
+    {
+        id: 2,
+        scenario: "While exploring a restricted library section, you find a highly complex, vibrating lockbox. It is unlabeled and clearly placed out of sight. You are most drawn to:",
+        options: [
+            { text: "Leave it completely alone, but note its exact location and surroundings—an anomalous object in a restricted area is useful leverage for later.", weights: { lov: -1.0, ed: -0.5, rt: -1.0 } },
+            { text: "Study the casing and mechanical vibrations from a safe distance to see if you can deduce its internal locking mechanism.", weights: { lov: 0.0, ed: 1.0, rt: -1.0 } },
+            { text: "Try to unlock it using a basic spatial-manipulation trick, knowing that the reward of finding out what's inside is worth a potential trap.", weights: { lov: 0.0, ed: -1.0, rt: 1.0 } },
+            { text: "Alert the archivist immediately; an active, unstable object in a public library poses a structural risk.", weights: { lov: 1.0, ed: 0.0, rt: -1.0 } }
+        ]
+    },
+    {
+        id: 3,
+        scenario: "You discover a close friend has bypassed school safety rules to pursue a personal project. It’s not hurting anyone, but it is a clear violation. What goes through your head?",
+        options: [
+            { text: "They should have asked me to help; two minds would have made this project much safer and more efficient.", weights: { lov: 0.5, ed: 0.5, rt: 0.5 } },
+            { text: "If they get caught, I need to make sure I am not associated with this project whatsoever.", weights: { lov: -1.0, ed: -1.0, rt: -1.0 } },
+            { text: "I respect the ambition, but they're taking a massive risk for a highly speculative payoff.", weights: { lov: -0.5, ed: 1.0, rt: -0.5 } },
+            { text: "Rules are designed to protect the collective; if everyone acted on their own whims, the community would collapse.", weights: { lov: 1.0, ed: -0.5, rt: -1.0 } }
+        ]
+    },
+    {
+        id: 4,
+        scenario: "You inherit a vintage, beautifully crafted pocket watch. However, you notice that whenever it ticks, nearby electronic devices glitch slightly. You decide to:",
+        options: [
+            { text: "Take it apart completely to document how the clockwork affects modern electronic frequencies.", weights: { lov: 0.0, ed: 1.0, rt: 0.5 } },
+            { text: "Keep it in a lead-lined box, wearing it only as a private piece of flair or a secret conversation starter.", weights: { lov: -0.5, ed: -1.0, rt: -0.5 } },
+            { text: "Sell or trade it to a specialist who deals in anomalous objects; its practical utility to you is far lower than its market value.", weights: { lov: -1.0, ed: -1.0, rt: 0.0 } },
+            { text: "Bring it to a local research lab to ensure it isn’t emitting anything genuinely harmful to the neighborhood.", weights: { lov: 1.0, ed: 0.5, rt: -0.5 } }
+        ]
+    },
+    {
+        id: 5,
+        scenario: "During an intense academic discussion, a colleague states a popular opinion that you know is factually incorrect. Correcting them publicly will likely embarrass them. You:",
+        options: [
+            { text: "Interrupt immediately to correct the error; truth is more important than interpersonal comfort.", weights: { lov: 0.0, ed: 1.0, rt: 1.0 } },
+            { text: "Wait until the meeting ends, then pull them aside privately to share the correct information.", weights: { lov: 1.0, ed: 0.5, rt: -1.0 } },
+            { text: "Let it go entirely; their incorrect assertion doesn't directly affect your work or the project's bottom line.", weights: { lov: -1.0, ed: -1.0, rt: -1.0 } },
+            { text: "Use a subtle, lighthearted joke to gently guide the conversation toward the correct fact without pointing out their specific mistake.", weights: { lov: 0.5, ed: -0.5, rt: 0.0 } }
+        ]
+    },
+    {
+        id: 6,
+        scenario: "While hiking in a dense forest, the main trail splits. An unmarked, overgrown path goes off to the left, while the clear, mapped path continues to the right. You choose:",
+        options: [
+            { text: "The mapped path; you have a specific destination in mind and a timeline to keep.", weights: { lov: 0.0, ed: -1.0, rt: -1.0 } },
+            { text: "The overgrown path; the mystery of what lies at the end is inherently more valuable than a predictable hike.", weights: { lov: 0.0, ed: 1.0, rt: 1.0 } },
+            { text: "The mapped path, but you carefully log the coordinates of the overgrown path so you can research historical maps of the area when you get back.", weights: { lov: 0.0, ed: 1.0, rt: -1.0 } },
+            { text: "The path the rest of your group wants to take; keeping the party together and happy is the main priority.", weights: { lov: 1.0, ed: -1.0, rt: -1.0 } }
+        ]
+    },
+    {
+        id: 7,
+        scenario: "There is a limited supply of a highly versatile material in your department. How should it be distributed?",
+        options: [
+            { text: "Granted entirely to the single project with the highest probability of a groundbreaking, high-profile success.", weights: { lov: -1.0, ed: 0.5, rt: 1.0 } },
+            { text: "Divided equally among all members so everyone has an equal opportunity to experiment.", weights: { lov: 1.0, ed: -1.0, rt: -1.0 } },
+            { text: "Allocated to projects based on a strict, pre-approved merit and utility index calculated by an impartial committee.", weights: { lov: 0.5, ed: 1.0, rt: -0.5 } },
+            { text: "Claimed quickly by presenting a highly persuasive, urgent pitch to the department head before others have finalized their proposals.", weights: { lov: -1.0, ed: -0.5, rt: 1.0 } }
+        ]
+    },
+    {
+        id: 8,
+        scenario: "You discover a loophole in the school's digital scheduling system that allows you to book the best study rooms indefinitely without getting caught. You:",
+        options: [
+            { text: "Use it sparingly for yourself, making sure never to attract attention so the loophole remains open.", weights: { lov: -1.0, ed: -0.5, rt: -0.5 } },
+            { text: "Share the trick with your close circle of friends so you can all benefit from the space together.", weights: { lov: 0.5, ed: -1.0, rt: 0.5 } },
+            { text: "Report the bug to system administration; a broken system inevitably hurts the student body over time.", weights: { lov: 1.0, ed: 0.5, rt: -1.0 } },
+            { text: "Analyze the system's code structure to understand why the bug exists, then run a few tests to see what other minor exploits are possible.", weights: { lov: -0.5, ed: 1.0, rt: 0.5 } }
+        ]
+    },
+    {
+        id: 9,
+        scenario: "A wild, dangerous beast escapes its enclosure nearby. Your immediate instinct is to:",
+        options: [
+            { text: "Grab whatever makeshift weapon is near and secure the immediate doorway, ready to defend yourself or others.", weights: { lov: 0.5, ed: -1.0, rt: 1.0 } },
+            { text: "Retreat quietly to a highly defensible, locked room and wait for professional security to handle the situation.", weights: { lov: -1.0, ed: -1.0, rt: -1.0 } },
+            { text: "Quickly scan the environment to find the creature's structural weakness, tracking its movement patterns from a safe vantage point.", weights: { lov: 0.0, ed: 1.0, rt: -0.5 } },
+            { text: "Gather the nearest people, organize a quick evacuation route, and make sure no one is left behind in the panic.", weights: { lov: 1.0, ed: -0.5, rt: 0.5 } }
+        ]
+    },
+    {
+        id: 10,
+        scenario: "Due to a clerical error, you are awarded an prestigious academic prize that was clearly meant for someone else who shares your last name. You:",
+        options: [
+            { text: "Accept it without saying anything; administrative mistakes are part of life, and this balances out other times you were overlooked.", weights: { lov: -1.0, ed: -1.0, rt: 0.5 } },
+            { text: "Correct the mistake immediately; the prize belongs to the person who earned it, and anything less compromises your personal integrity.", weights: { lov: 1.0, ed: 0.5, rt: -1.0 } },
+            { text: "Quietly approach the actual winner to negotiate a compromise or collaboration where you can both benefit from the situation.", weights: { lov: -0.5, ed: -0.5, rt: 0.5 } },
+            { text: "Reject the prize publicly to highlight the incompetence of the administration that made such a careless error.", weights: { lov: 0.0, ed: 1.0, rt: 1.0 } }
+        ]
+    },
+    {
+        id: 11,
+        scenario: "You find a note on your desk that says: 'Do not look at the clock at exactly 3:14 AM tonight.' You:",
+        options: [
+            { text: "Deliberately set an alarm for 3:13 AM and stare directly at the clock, determined to find out what happens.", weights: { lov: 0.0, ed: 0.5, rt: 1.0 } },
+            { text: "Discard the note as a childish prank, but subconsciously avoid looking at any clocks around that time just in case.", weights: { lov: -0.5, ed: -1.0, rt: -0.5 } },
+            { text: "Stay awake to observe the room's ambient environment, lighting, and sounds at 3:14 AM without looking directly at the clock itself.", weights: { lov: 0.0, ed: 1.0, rt: -0.5 } },
+            { text: "Show the note to your housemates or family to make sure everyone is aware and looking out for one another.", weights: { lov: 1.0, ed: -1.0, rt: -1.0 } }
+        ]
+    },
+    {
+        id: 12,
+        scenario: "You are playing a high-stakes strategy game. Your opponent leaves an incredibly obvious, highly tempting opening in their defenses. Your immediate thought is:",
+        options: [
+            { text: "It's a trap. I will maintain my current, secure defensive posture and look for a safer, gradual victory.", weights: { lov: 0.0, ed: 0.5, rt: -1.0 } },
+            { text: "Strike immediately with everything I have. If it's a trap, I'll count on my tactical reflexes to adapt.", weights: { lov: 0.0, ed: -1.0, rt: 1.0 } },
+            { text: "Run a mental simulation of all possible moves to calculate the mathematical probability of it being a bait versus a genuine mistake.", weights: { lov: 0.0, ed: 1.0, rt: -0.5 } },
+            { text: "Offer a draw or a playful comment to see how they react physically; their psychological state is easier to read than the board.", weights: { lov: -0.5, ed: -0.5, rt: 0.5 } }
+        ]
+    },
+    {
+        id: 13,
+        scenario: "You find an old, forgotten diary of a highly respected historical figure. Reading it reveals they held some incredibly petty, embarrassing secrets that would tarnish their legacy. You:",
+        options: [
+            { text: "Publish the diary immediately; historical accuracy and objective truth are paramount, regardless of reputation.", weights: { lov: 0.0, ed: 1.0, rt: 1.0 } },
+            { text: "Burn the diary to preserve their inspiring legacy; the community needs heroes more than it needs flawed realities.", weights: { lov: 1.0, ed: -1.0, rt: -1.0 } },
+            { text: "Keep the diary safe and private; it is a fascinating piece of history for your own eyes, and a highly valuable secret to hold.", weights: { lov: -1.0, ed: 0.5, rt: -0.5 } },
+            { text: "Share it only with a select group of academic peers who can appreciate the nuance without causing a public scandal.", weights: { lov: 0.5, ed: 1.0, rt: -0.5 } }
+        ]
+    },
+    {
+        id: 14,
+        scenario: "You have spent weeks researching a thesis, only to realize that a newly published study completely disproves your core premise. Your reaction is to:",
+        options: [
+            { text: "Scrappy-pivot: Find a minor, overlooked detail in their study and aggressively reframe your thesis as a targeted critique of their work.", weights: { lov: -0.5, ed: -0.5, rt: 1.0 } },
+            { text: "Throw out your work and start fresh, accepting the loss of time as a necessary sacrifice for scientific accuracy.", weights: { lov: 0.5, ed: 1.0, rt: -1.0 } },
+            { text: "Quietly shelve the project and move on to something completely different to avoid wasting any more mental energy on a dead end.", weights: { lov: -1.0, ed: -1.0, rt: -1.0 } },
+            { text: "Reach out to the author of the study to discuss a potential collaboration, pooling your research with theirs.", weights: { lov: 1.0, ed: 0.5, rt: 0.0 } }
+        ]
+    },
+    {
+        id: 15,
+        scenario: "A major event is happening tonight, but your close group of friends is deeply divided on where to go. The argument is stalling the evening. You:",
+        options: [
+            { text: "Step up, make an executive decision on a decent compromise option, and firmly tell everyone to get in the car.", weights: { lov: 0.5, ed: -1.0, rt: 1.0 } },
+            { text: "Slip away quietly to enjoy your own evening doing exactly what you wanted to do in the first place.", weights: { lov: -1.0, ed: -1.0, rt: 0.0 } },
+            { text: "Propose a quick, logical voting system or random draw to resolve the issue fairly without any further debate.", weights: { lov: 1.0, ed: 0.5, rt: -1.0 } },
+            { text: "Stay out of the debate entirely, watching the social dynamics play out to see who yields to whom.", weights: { lov: -0.5, ed: 1.0, rt: -1.0 } }
+        ]
+    }
+];
+
+// 2. Ideal House Archetype Coordinate Vectors in 3D Space
+const houseArchetypes = {
+    Gryffindor: { lov: 0.3, ed: -0.4, rt: 0.8 },
+    Slytherin:  { lov: -0.8, ed: -0.2, rt: 0.4 },
+    Ravenclaw:  { lov: 0.0, ed: 0.8, rt: -0.4 },
+    Hufflepuff: { lov: 0.8, ed: -0.2, rt: -0.6 }
+};
+
+// 3. Engine State Parameters
+let currentQuestionIndex = 0;
+let cumulativeScores = { lov: 0, ed: 0, rt: 0 };
+
+// 4. UI Elements mapping
+const quizBox = document.getElementById('quiz-box');
+const footerElement = document.querySelector('.footer');
+
+// 5. Render active question state
+function renderQuestion() {
+    if (currentQuestionIndex >= quizQuestions.length) {
+        evaluateResults();
+        return;
+    }
+
+    const currentQ = quizQuestions[currentQuestionIndex];
+    footerElement.textContent = `Page ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+
+    // Update screen markup
+    quizBox.innerHTML = `
+        <div class="question-text">${currentQ.scenario}</div>
+        <ul class="options-list">
+            ${currentQ.options.map((option, index) => `
+                <li>
+                    <button class="option-button" onclick="selectOption(${index})">${escapeHtml(option.text)}</button>
+                </li>
+            `).join('')}
+        </ul>
+    `;
+}
+
+// 6. Handle user input and score recording
+function selectOption(selectedIndex) {
+    const selectedOption = quizQuestions[currentQuestionIndex].options[selectedIndex];
+
+    // Accumulate the vectors
+    cumulativeScores.lov += selectedOption.weights.lov;
+    cumulativeScores.ed += selectedOption.weights.ed;
+    cumulativeScores.rt += selectedOption.weights.rt;
+
+    // Proceed
+    currentQuestionIndex++;
+    renderQuestion();
+}
+
+// 7. Core Classification Logic: Euclidean Distance Formula
+function evaluateResults() {
+    // Determine user's final average coordinates (-1.0 to 1.0 scale)
+    const totalQ = quizQuestions.length;
+    const finalVector = {
+        lov: cumulativeScores.lov / totalQ,
+        ed: cumulativeScores.ed / totalQ,
+        rt: cumulativeScores.rt / totalQ
+    };
+
+    // Calculate Euclidean distances to each ideal archetype
+    // d = sqrt((x1 - x2)^2 + (y1 - y2)^2 + (z1 - z2)^2)
+    const results = Object.keys(houseArchetypes).map(house => {
+        const target = houseArchetypes[house];
+        const distance = Math.sqrt(
+            Math.pow(finalVector.lov - target.lov, 2) +
+            Math.pow(finalVector.ed - target.ed, 2) +
+            Math.pow(finalVector.rt - target.rt, 2)
+        );
+        return { house, distance };
+    });
+
+    // Sort ascending (closest distance is the primary fit)
+    results.sort((a, b) => a.distance - b.distance);
+
+    const primaryHouse = results[0].house;
+    const secondaryHouse = results[1].house;
+
+    renderSortingResults(primaryHouse, secondaryHouse, finalVector);
+}
+
+// 8. Render final placement layout
+function renderSortingResults(primary, secondary, vector) {
+    footerElement.textContent = "THE TRIAL IS COMPLETE";
+
+    // Aesthetic descriptions to present results
+    const houseDescriptions = {
+        Gryffindor: "You belong where drive meets resolve. Your decisions demonstrate a willingness to challenge established structures and absorb personal risk in defense of your convictions.",
+        Slytherin: "You belong where opportunity meets strategy. Your answers reveal a highly pragmatic mind that leverages individual utility, contingency plans, and calculated ambition.",
+        Ravenclaw: "You belong where structure meets analysis. You prioritize conceptual clarity, system mechanics, and intellectual independence over immediate impulse.",
+        Hufflepuff: "You belong where cohesion meets duty. Your focus centers on the integrity of the community, ethical consistency, and the mitigation of risk for the collective benefit."
+    };
+
+    quizBox.innerHTML = `
+        <div style="text-align: center; margin-top: 20px;">
+            <p class="subtitle" style="text-transform: uppercase; letter-spacing: 2px;">The Verdict</p>
+            <h1 style="font-size: 2.5rem; margin: 15px 0; color: var(--accent-gold); text-shadow: 0 4px 10px rgba(0,0,0,0.8);">${primary}</h1>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 25px; font-style: italic; color: var(--text-color);">
+                "${houseDescriptions[primary]}"
+            </p>
+
+            <div class="divider"></div>
+
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 15px;">
+                Your secondary affinity aligns closely with <strong>${secondary}</strong>.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 10px; font-family: monospace;">
+                Coordinates: [LoV: ${vector.lov.toFixed(2)}, ED: ${vector.ed.toFixed(2)}, RT: ${vector.rt.toFixed(2)}]
+            </p>
+
+            <button class="option-button" style="margin-top: 30px; text-align: center; display: inline-block; width: auto;" onclick="resetQuiz()">
+                Retake the Scholastic Trial
+            </button>
+        </div>
+    `;
+}
+
+// 9. Utility: Prevent XSS injection in dynamic content rendering
+function escapeHtml(string) {
+    return String(string).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// 10. Utility: Restart state
+function resetQuiz() {
+    currentQuestionIndex = 0;
+    cumulativeScores = { lov: 0, ed: 0, rt: 0 };
+    renderQuestion();
+}
+
+// Boot up quiz automatically on load
+window.onload = renderQuestion;
+</script>
+</body>
+</html>
